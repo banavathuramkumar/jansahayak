@@ -1,0 +1,23 @@
+{
+  "appName": "JANSAHAYAK",
+  "tagline": "Government Benefits. Your Language. Your Voice.",
+  "startSpeaking": "Start Speaking",
+  "exploreSchemes": "Explore Government Schemes",
+  "navHome": "Home",
+  "navAssistant": "Voice Assistant",
+  "navSchemes": "Schemes",
+  "navEligibility": "Eligibility",
+  "navScanner": "Doc Scanner",
+  "navForms": "Form Help",
+  "navTracker": "Tracker",
+  "navWhatsapp": "WhatsApp",
+  "navDashboard": "Dashboard",
+  "navLanguages": "Languages",
+  "disclaimer": "Independent assistive project. Not affiliated with any government body.",
+  "demoBadge": "SIMULATED DEMO",
+  "reduceMotion": "Reduce motion",
+  "assistedMode": "Assisted Mode",
+  "heroSub": "Discover welfare schemes, check eligibility, understand documents, and prepare applications in your own language — with zero middlemen.",
+  "voicePrompt": "Tap the microphone and speak, or type your question below.",
+  "didNotUnderstand": "I did not understand, please repeat or type."
+}

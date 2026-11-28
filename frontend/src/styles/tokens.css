@@ -1,0 +1,90 @@
+:root {
+  /* Core Palette */
+  --color-navy: #0B1F3A;
+  --color-navy-light: #132F54;
+  --color-navy-dark: #061224;
+  --color-green: #138808;
+  --color-green-light: #1BA80D;
+  --color-green-soft: rgba(19, 136, 8, 0.12);
+  --color-saffron: #FF9933;
+  --color-saffron-soft: rgba(255, 153, 51, 0.14);
+  --color-white: #FFFFFF;
+  --color-neutral: #F5F7FA;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-text: #0B1F3A;
+  --color-text-muted: #475569;
+  --color-danger: #B91C1C;
+  --color-warning: #B45309;
+
+  /* Glassmorphism & Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-dark: rgba(11, 31, 58, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-border-dark: rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.10);
+  --shadow-lg: 0 20px 48px rgba(11, 31, 58, 0.16);
+
+  /* 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --text-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--text-scale));
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-neutral);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}

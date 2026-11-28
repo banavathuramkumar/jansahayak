@@ -1,0 +1,368 @@
+{
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "category": "farmer",
+      "level": "Central",
+      "names": {
+        "en": "PM-KISAN Samman Nidhi",
+        "hi": "पीएम-किसान सम्मान निधि",
+        "te": "పీఎం-కిసాన్ సమ్మాన్ నిధి",
+        "ta": "பிரதமர் கிசான் சம்மான் நிதி",
+        "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ",
+        "ml": "പിഎം-കിസാൻ സമ്മാൻ നിധി",
+        "bn": "পিএম-কিষাণ সম্মান নিধি",
+        "mr": "पीएम-किसान सन्मान निधी"
+      },
+      "summary": "Direct income support of ₹6,000 per year in three equal ₹2,000 installments to landholding farmer families.",
+      "benefits": "₹6,000 per year transferred directly to Aadhaar-seeded bank account.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "occupations": ["farmer"],
+        "land_required": true,
+        "max_income": 250000
+      },
+      "required_documents": ["Aadhaar Card", "Land Ownership / Pattadar Passbook", "Aadhaar-seeded Bank Passbook"],
+      "application_steps": [
+        "Keep Aadhaar, land record, and bank passbook ready.",
+        "Visit nearest Common Service Centre (CSC) or PM-KISAN portal.",
+        "Complete e-KYC using Aadhaar and submit land details."
+      ],
+      "official_link": "https://pmkisan.gov.in/",
+      "last_verified": "2026-10-01",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "rythu-bharosa-state",
+      "category": "farmer",
+      "level": "State (Telangana / AP)",
+      "names": {
+        "en": "Rythu Bharosa / Farmer Investment Support",
+        "hi": "रायतु भरोसा किसान सहायता",
+        "te": "రైతు భరోసా పథకం",
+        "ta": "ரைத்து பரோசா விவசாயி உதவி",
+        "kn": "ರೈತ ಭರೋಸಾ ಯೋಜನೆ",
+        "ml": "റൈതു ഭരോസ കർഷക സഹായം",
+        "bn": "রাইতু ভরোসা কৃষক সহায়তা",
+        "mr": "रयतू भरोसा शेतकरी मदत"
+      },
+      "summary": "Seasonal crop investment support per acre for cultivating farmers in Telangana and Andhra Pradesh.",
+      "benefits": "Financial assistance per acre per crop season for seeds and fertilizers.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "occupations": ["farmer"],
+        "states": ["Telangana", "Andhra Pradesh"],
+        "land_required": true
+      },
+      "required_documents": ["Aadhaar Card", "Pattadar Passbook", "Bank Account"],
+      "application_steps": [
+        "Verify land passbook with local Agriculture Extension Officer (AEO).",
+        "Submit bank account details at Grama Sachivalayam / Rythu Vedika."
+      ],
+      "official_link": "https://rythubandhu.telangana.gov.in/",
+      "last_verified": "2026-09-15",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "igndps-old-age-pension",
+      "category": "pension",
+      "level": "Central + State",
+      "names": {
+        "en": "Indira Gandhi National Old Age Pension (IGNOAPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन",
+        "te": "వృద్ధాప్య పెన్షన్ పథకం (IGNOAPS)",
+        "ta": "முதியோர் ஓய்வூதியத் திட்டம்",
+        "kn": "ವೃದ್ಧಾಪ್ಯ ವೇತನ ಯೋಜನೆ",
+        "ml": "വാർദ്ധക്യകാല പെൻഷൻ പദ്ധതി",
+        "bn": "বার্ধক্য ভাতা প্রকল্প (IGNOAPS)",
+        "mr": "वृद्धापकाळ निवृत्तीवेतन योजना"
+      },
+      "summary": "Monthly pension for senior citizens aged 60+ belonging to Below Poverty Line (BPL) households.",
+      "benefits": "Monthly pension (Central share ₹200–₹500 plus state top-up depending on state).",
+      "eligibility_rules": {
+        "age_min": 60,
+        "max_income": 120000,
+        "bpl_or_ration": true
+      },
+      "required_documents": ["Aadhaar Card", "Age Proof", "BPL / Ration Card", "Bank Passbook"],
+      "application_steps": [
+        "Obtain BPL / income certificate from local Tehsil or Gram Panchayat.",
+        "Apply via Gram Panchayat, Municipal office, or state social welfare portal."
+      ],
+      "official_link": "https://nsap.nic.in/",
+      "last_verified": "2026-10-10",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "ignwps-widow-pension",
+      "category": "women",
+      "level": "Central + State",
+      "names": {
+        "en": "Indira Gandhi National Widow Pension (IGNWPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन",
+        "te": "వితంతు పెన్షన్ పథకం",
+        "ta": "விதவை ஓய்வூதியத் திட்டம்",
+        "kn": "ವಿಧವಾ ವೇತನ ಯೋಜನೆ",
+        "ml": "വിധവാ പെൻഷൻ പദ്ധതി",
+        "bn": "বিধবা ভাতা প্রকল্প",
+        "mr": "विधवा निवृत्तीवेतन योजना"
+      },
+      "summary": "Monthly financial support for widows aged 40–79 from BPL households.",
+      "benefits": "Monthly pension credited directly to bank or post office account.",
+      "eligibility_rules": {
+        "age_min": 40,
+        "age_max": 79,
+        "gender": "female",
+        "max_income": 120000,
+        "bpl_or_ration": true
+      },
+      "required_documents": ["Aadhaar Card", "Husband Death Certificate", "BPL / Ration Card", "Bank Passbook"],
+      "application_steps": [
+        "Collect death certificate and BPL ration card copy.",
+        "Submit application at Gram Panchayat, Ward office, or CSC."
+      ],
+      "official_link": "https://nsap.nic.in/",
+      "last_verified": "2026-10-10",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "nfsa-ration-card",
+      "category": "ration",
+      "level": "Central + State",
+      "names": {
+        "en": "NFSA Subsidized Food & Ration Card",
+        "hi": "राष्ट्रीय खाद्य सुरक्षा राशन कार्ड",
+        "te": "రేషన్ కార్డు / ఆహార భద్రత పథకం",
+        "ta": "உணவுப் பாதுகாப்பு ரேஷன் கார்டு",
+        "kn": "ಪಡಿತರ ಚೀಟಿ ಆಹಾರ ಭದ್ರತೆ",
+        "ml": "ഭക്ഷ്യസുരക്ഷാ റേഷൻ കാർഡ്",
+        "bn": "খাদ্য সুরক্ষা রেশন কার্ড",
+        "mr": "शिधापत्रिका अन्न सुरक्षा योजना"
+      },
+      "summary": "Subsidized or free monthly food grains (rice, wheat, coarse grains) for priority and Antyodaya households.",
+      "benefits": "5 kg grain per person/month (Priority) or 35 kg/family/month (AAY) via Fair Price Shops.",
+      "eligibility_rules": {
+        "max_income": 180000
+      },
+      "required_documents": ["Aadhaar Card of family members", "Address Proof", "Income Certificate", "Passport Photo"],
+      "application_steps": [
+        "Apply at state Food & Civil Supplies portal or nearest MeeSeva / CSC.",
+        "Complete biometric e-KYC at Fair Price Shop."
+      ],
+      "official_link": "https://nfsa.gov.in/",
+      "last_verified": "2026-10-05",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "pm-jay-ayushman",
+      "category": "health",
+      "level": "Central",
+      "names": {
+        "en": "Ayushman Bharat PM-JAY Health Cover",
+        "hi": "आयुष्मान भारत (पीएम-जेएवाई) स्वास्थ्य बीमा",
+        "te": "ఆయుష్మాన్ భారత్ ఆరోగ్య బీమా",
+        "ta": "ஆயுஷ்மான் பாரத் மருத்துவக் காப்பீடு",
+        "kn": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಆರೋಗ್ಯ ವಿಮೆ",
+        "ml": "ആയുഷ്മാൻ ഭാരത് ആരോഗ്യ ഇൻഷുറൻസ്",
+        "bn": "আয়ুষ্মান ভারত স্বাস্থ্য বীমা",
+        "mr": "आयुष्मान भारत आरोग्य विमा"
+      },
+      "summary": "Cashless secondary and tertiary hospital care up to ₹5,00,000 per family per year.",
+      "benefits": "₹5 lakh annual cashless hospital coverage across empaneled public and private hospitals.",
+      "eligibility_rules": {
+        "max_income": 200000,
+        "bpl_or_ration": true
+      },
+      "required_documents": ["Aadhaar Card", "Ration Card / SECC Family ID"],
+      "application_steps": [
+        "Check eligibility on beneficiary.nha.gov.in or Ayushman App.",
+        "Complete e-KYC at CSC or empaneled hospital Aarogya Mitra desk."
+      ],
+      "official_link": "https://pmjay.gov.in/",
+      "last_verified": "2026-10-12",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "pm-awas-gramin",
+      "category": "housing",
+      "level": "Central + State",
+      "names": {
+        "en": "Pradhan Mantri Awas Yojana (Housing)",
+        "hi": "प्रधानमंत्री आवास योजना (ग्रामीण/शहरी)",
+        "te": "ప్రధానమంత్రి ఆవాస్ యోజన (ఇల్లు)",
+        "ta": "பிரதமர் வீட்டு வசதித் திட்டம்",
+        "kn": "ಪ್ರಧಾನಮಂತ್ರಿ ಆವಾಸ್ ಯೋಜನೆ",
+        "ml": "പ്രധാനമന്ത്രി ആവാസ് യോജന (ഭവന പദ്ധതി)",
+        "bn": "প্রধানমন্ত্রী আবাস যোজনা",
+        "mr": "प्रधानमंत्री आवास योजना"
+      },
+      "summary": "Financial assistance to build a pucca house with basic amenities for houseless or kutcha-house families.",
+      "benefits": "₹1,20,000 to ₹1,30,000+ construction grant in installments + MGNREGA wage support.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "max_income": 180000,
+        "bpl_or_ration": true
+      },
+      "required_documents": ["Aadhaar Card", "Job Card / Ration Card", "Bank Passbook", "Land / Plot Document"],
+      "application_steps": [
+        "Check inclusion in Gram Sabha Awaas+ / SECC beneficiary list.",
+        "Submit bank & Aadhaar consent via Gram Panchayat."
+      ],
+      "official_link": "https://pmayg.nic.in/",
+      "last_verified": "2026-09-28",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "mgnrega-employment",
+      "category": "employment",
+      "level": "Central",
+      "names": {
+        "en": "MGNREGA 100-Day Wage Employment",
+        "hi": "मनरेगा 100 दिन रोज़गार गारंटी",
+        "te": "ఉపాధి హామీ పథకం (MGNREGA)",
+        "ta": "மகாத்மா காந்தி ஊரக வேலை உறுதித் திட்டம்",
+        "kn": "ನರೇಗಾ 100 ದಿನಗಳ ಉದ್ಯೋಗ ಖಾತರಿ",
+        "ml": "തൊഴിലുറപ്പ് പദ്ധതി (MGNREGA)",
+        "bn": "মনরেগা ১০০ দিনের কাজের প্রকল্প",
+        "mr": "मनरेगा १०० दिवस रोजगार हमी"
+      },
+      "summary": "Guarantees at least 100 days of wage employment per financial year to rural households volunteering for unskilled manual work.",
+      "benefits": "Daily state-notified wages paid directly to bank/post office account within 15 days.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "occupations": ["labourer", "farmer", "unemployed"]
+      },
+      "required_documents": ["Aadhaar Card", "Rural Residence Proof", "Bank / Post Office Account", "Photo"],
+      "application_steps": [
+        "Apply for a Job Card at your Gram Panchayat.",
+        "Submit a dated work demand application to receive work within 15 days."
+      ],
+      "official_link": "https://nrega.nic.in/",
+      "last_verified": "2026-10-08",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "nsp-post-matric-scholarship",
+      "category": "scholarship",
+      "level": "Central + State",
+      "names": {
+        "en": "National Post-Matric Scholarship",
+        "hi": "राष्ट्रीय पोस्ट-मैट्रिक छात्रवृत्ति",
+        "te": "పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్",
+        "ta": "கல்வி உதவித்தொகை (Post-Matric)",
+        "kn": "ಪೋಸ್ಟ್-ಮೆಟ್ರಿಕ್ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+        "ml": "പോസ്റ്റ്-മെട്രിക് സ്കോളർഷിപ്പ്",
+        "bn": "পোস্ট-ম্যাট্রিক বৃত্তি প্রকল্প",
+        "mr": "पोस्ट-मॅट्रिक शिष्यवृत्ती योजना"
+      },
+      "summary": "Tuition fee reimbursement and maintenance allowance for students from economically weaker, SC/ST/OBC, or minority families.",
+      "benefits": "Annual scholarship covering course fees and monthly maintenance allowance.",
+      "eligibility_rules": {
+        "age_min": 15,
+        "age_max": 32,
+        "occupations": ["student"],
+        "max_income": 250000
+      },
+      "required_documents": ["Aadhaar Card", "Previous Marksheet", "Income Certificate", "Caste/Community Certificate (if applicable)", "Bonafide Student Letter"],
+      "application_steps": [
+        "Register on scholarships.gov.in (NSP) with Aadhaar OTR.",
+        "Upload income, bonafide, and marksheet documents for institute verification."
+      ],
+      "official_link": "https://scholarships.gov.in/",
+      "last_verified": "2026-10-14",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "igndps-disability-pension",
+      "category": "disability",
+      "level": "Central + State",
+      "names": {
+        "en": "Indira Gandhi National Disability Pension (IGNDPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन",
+        "te": "దివ్యాంగుల పెన్షన్ పథకం (IGNDPS)",
+        "ta": "மாற்றுத்திறனாளி ஓய்வூதியத் திட்டம்",
+        "kn": "ಅಂಗವಿಕಲರ ವೇತನ ಯೋಜನೆ",
+        "ml": "ഭിന്നശേഷി പെൻഷൻ പദ്ധതി",
+        "bn": "প্রতিবন্ধী ভাতা প্রকল্প (IGNDPS)",
+        "mr": "दिव्यांग निवृत्तीवेतन योजना"
+      },
+      "summary": "Monthly pension for citizens with severe or multiple disabilities (80%+ or state-notified 40%+ under state schemes) from BPL households.",
+      "benefits": "Monthly pension plus assistive device support via UDID card.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "max_income": 150000,
+        "disability_min_pct": 40
+      },
+      "required_documents": ["Aadhaar Card", "UDID / Disability Medical Certificate", "BPL / Income Certificate", "Bank Passbook"],
+      "application_steps": [
+        "Obtain UDID card from swavlambancard.gov.in or district hospital.",
+        "Apply via Gram Panchayat, Municipal office, or state disability portal."
+      ],
+      "official_link": "https://www.swavlambancard.gov.in/",
+      "last_verified": "2026-10-03",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "pm-matru-vandana",
+      "category": "women",
+      "level": "Central",
+      "names": {
+        "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+        "hi": "प्रधानमंत्री मातृ वंदना योजना",
+        "te": "ప్రధానమంత్రి మాతృ వందన యోజన",
+        "ta": "பிரதமர் தாய்மை நலத் திட்டம்",
+        "kn": "ಪ್ರಧಾನಮಂತ್ರಿ ಮಾತೃ ವಂದನಾ ಯೋಜನೆ",
+        "ml": "പ്രധാനമന്ത്രി മാതൃ വന്ദന യോജന",
+        "bn": "প্রধানমন্ত্রী মাতৃ বন্দনা যোজনা",
+        "mr": "प्रधानमंत्री मातृ वंदना योजना"
+      },
+      "summary": "Maternity cash benefit for pregnant women and lactating mothers to support nutrition and wage loss.",
+      "benefits": "₹5,000 for first child (and ₹6,000 for second girl child) in installments.",
+      "eligibility_rules": {
+        "age_min": 19,
+        "age_max": 48,
+        "gender": "female",
+        "max_income": 300000
+      },
+      "required_documents": ["Aadhaar Card", "MCP (Mother & Child Protection) Card", "Bank Passbook"],
+      "application_steps": [
+        "Register pregnancy at nearest Anganwadi Centre (AWC) or ASHA worker.",
+        "Submit PMMVY form with MCP card and Aadhaar-linked bank details."
+      ],
+      "official_link": "https://pmmvy.wcd.gov.in/",
+      "last_verified": "2026-10-11",
+      "verify_note": "Verify on the official website"
+    },
+    {
+      "id": "pm-ujjwala-lpg",
+      "category": "women",
+      "level": "Central",
+      "names": {
+        "en": "Pradhan Mantri Ujjwala Yojana (Free LPG Connection)",
+        "hi": "प्रधानमंत्री उज्ज्वला योजना (मुफ़्त गैस कनेक्शन)",
+        "te": "ప్రధానమంత్రి ఉజ్వల యోజన (గ్యాస్ కనెక్షన్)",
+        "ta": "பிரதமர் உஜ்வாலா இலவச எரிவாயு திட்டம்",
+        "kn": "ಪ್ರಧಾನಮಂತ್ರಿ ಉಜ್ವಲ ಯೋಜನೆ",
+        "ml": "പ്രധാനമന്ത്രി ഉജ്ജ്വല യോജന",
+        "bn": "প্রধানমন্ত্রী উজ্জ্বলা যোজনা",
+        "mr": "प्रधानमंत्री उज्ज्वला योजना"
+      },
+      "summary": "Deposit-free LPG gas connection for adult women from BPL / low-income households to replace firewood smoke.",
+      "benefits": "Deposit-free LPG cylinder, regulator, and stove/first refill support.",
+      "eligibility_rules": {
+        "age_min": 18,
+        "gender": "female",
+        "max_income": 180000,
+        "bpl_or_ration": true
+      },
+      "required_documents": ["Aadhaar Card", "Ration Card", "Bank Passbook", "Passport Photo"],
+      "application_steps": [
+        "Apply at nearest Indane, HP, or BharatGas distributor or pmuy.gov.in.",
+        "Complete e-KYC and household verification."
+      ],
+      "official_link": "https://www.pmuy.gov.in/",
+      "last_verified": "2026-10-09",
+      "verify_note": "Verify on the official website"
+    }
+  ]
+}

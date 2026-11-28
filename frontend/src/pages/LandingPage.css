@@ -1,0 +1,130 @@
+.landing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(11, 31, 58, 0.86);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: padding 0.25s ease, background-color 0.25s ease;
+  padding: 14px 0;
+}
+
+.landing-nav.scrolled {
+  padding: 8px 0;
+  background: rgba(6, 18, 36, 0.94);
+}
+
+.landing-hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 18% 22%, rgba(255, 153, 51, 0.22), transparent 45%),
+              radial-gradient(circle at 82% 70%, rgba(19, 136, 8, 0.28), transparent 50%),
+              linear-gradient(155deg, #061224 0%, #0B1F3A 60%, #132F54 100%);
+  color: #fff;
+  overflow: hidden;
+  padding: 48px 0 64px;
+}
+
+.landing-section {
+  padding: 72px 0;
+  overflow-x: hidden;
+}
+
+@media (max-width: 639px) {
+  .hello-bubble {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+}
+
+.hello-bubble {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  pointer-events: none;
+  animation: floatBubble 5s ease-in-out infinite;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 74px;
+}
+
+.wave-bars span {
+  display: block;
+  width: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FF9933, #4ADE80);
+}
+
+.wave-bar-anim {
+  animation: wavePulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes wavePulse {
+  from { transform: scaleY(0.5); opacity: 0.7; }
+  to { transform: scaleY(1.15); opacity: 1; }
+}
+
+.feature-tilt-card.tilt-enabled:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-green);
+  box-shadow: 0 12px 30px rgba(19, 136, 8, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 18, 36, 0.98);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+}
+
+@media (max-width: 959px) {
+  .desktop-nav-links {
+    display: none !important;
+  }
+}
+
+@media (min-width: 960px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}

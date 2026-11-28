@@ -1,0 +1,13 @@
+services:
+  jansahayak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3000
+      - DATABASE_URL=sqlite:///./data/jansahayak.db
+    restart: unless-stopped
