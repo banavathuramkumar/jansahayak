@@ -28,6 +28,8 @@ export default function AssistantPage() {
   const [pausedSpeech, setPausedSpeech] = useState(false);
   const [lastReply, setLastReply] = useState('');
   const [lastReplyLang, setLastReplyLang] = useState('en');
+  const [spokenLang, setSpokenLang] = useState('auto'); // 'auto' | 'en' | 'hi' | 'te' | 'ta' | 'kn' | 'ml' | 'bn' | 'mr'
+  const [micHint, setMicHint] = useState('');
   const recognitionRef = useRef(null);
 
   useEffect(() => {
@@ -111,13 +113,16 @@ export default function AssistantPage() {
     announce('Thinking');
 
     try {
+      const effectiveHint = spokenLang !== 'auto'
+        ? (BCP47_MAP[spokenLang] || spokenLang)
+        : (BCP47_MAP[language] || language);
       const res = await fetch('/api/assistant/query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: trimmed,
           language,
-          recognition_hint: BCP47_MAP[language] || language,
+          recognition_hint: effectiveHint,
           confidence,
         }),
       });
@@ -148,18 +153,20 @@ export default function AssistantPage() {
     }
   };
 
-  const startListening = () => {
+  const startListening = (langOverride) => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       setVoiceSupported(false);
       setMicState('idle');
       return;
     }
+    setMicHint('');
     try {
       const rec = new SpeechRec();
-      rec.lang = BCP47_MAP[language] || 'en-IN';
+      const targetLang = langOverride || (spokenLang === 'auto' ? language : spokenLang);
+      rec.lang = BCP47_MAP[targetLang] || 'en-IN';
       rec.interimResults = true;
-      rec.maxAlternatives = 1;
+      rec.maxAlternatives = 3;
       recognitionRef.current = rec;
 
       rec.onstart = () => {
@@ -175,12 +182,21 @@ export default function AssistantPage() {
           sendQuery(transcript, conf);
         }
       };
-      rec.onerror = () => {
-        setVoiceSupported(false);
+      rec.onerror = (event) => {
+        const err = event?.error || '';
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          setMicHint('Microphone permission was blocked. Please allow mic access or type below.');
+        } else if (err === 'no-speech') {
+          setMicHint('No speech was heard. Tap the mic and speak clearly, or select your spoken language above.');
+        } else if (err === 'language-not-supported') {
+          setMicHint(`Browser speech recognition does not support ${rec.lang}; try Auto (Hinglish/Tenglish) or type below.`);
+        } else {
+          setMicHint('Could not capture voice cleanly. Please try again or type below.');
+        }
         setMicState('idle');
       };
       rec.onend = () => {
-        if (micState === 'listening') setMicState('idle');
+        setMicState((prev) => (prev === 'listening' ? 'idle' : prev));
       };
       rec.start();
     } catch {
@@ -274,9 +290,53 @@ export default function AssistantPage() {
 
         {/* Mic & Waveform Card */}
         <div className="glass-dark" style={{ padding: 28, textAlign: 'center' }}>
+          <div style={{ marginBottom: 16 }}>
+            <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.8)', marginBottom: 8 }}>
+              Speaking in (works even if UI is in English):
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
+              {[
+                { code: 'auto', label: 'Auto' },
+                { code: 'en', label: 'English' },
+                { code: 'hi', label: 'हिन्दी' },
+                { code: 'te', label: 'తెలుగు' },
+                { code: 'ta', label: 'தமிழ்' },
+                { code: 'kn', label: 'ಕನ್ನಡ' },
+                { code: 'ml', label: 'മലയാളം' },
+                { code: 'bn', label: 'বাংলা' },
+                { code: 'mr', label: 'मराठी' },
+              ].map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => {
+                    setSpokenLang(item.code);
+                    if (micState === 'listening') {
+                      recognitionRef.current?.stop?.();
+                      setTimeout(() => startListening(item.code === 'auto' ? language : item.code), 80);
+                    }
+                  }}
+                  style={{
+                    padding: '6px 12px',
+                    minHeight: 36,
+                    borderRadius: 999,
+                    border: spokenLang === item.code ? '2px solid #FF9933' : '1px solid rgba(255,255,255,0.28)',
+                    background: spokenLang === item.code ? '#FF9933' : 'rgba(255,255,255,0.08)',
+                    color: spokenLang === item.code ? '#0B1F3A' : '#FFFFFF',
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <button
             type="button"
-            onClick={micState === 'listening' ? stopAll : startListening}
+            onClick={() => (micState === 'listening' ? stopAll() : startListening())}
             aria-label={micState === 'listening' ? 'Stop listening' : 'Start speaking'}
             style={{
               width: 96,
@@ -306,6 +366,11 @@ export default function AssistantPage() {
               Stop / Interrupt
             </button>
           </div>
+          {micHint && (
+            <div style={{ marginTop: 12, fontSize: '0.85rem', color: '#FDE68A' }} role="status">
+              {micHint}
+            </div>
+          )}
         </div>
 
         {/* Text Input & Quick Sample Prompts */}

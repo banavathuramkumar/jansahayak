@@ -23,10 +23,37 @@ SCRIPT_RANGES = [
     ("devanagari", re.compile(r"[\u0900-\u097F]"), "Devanagari"),
 ]
 
-MARATHI_HINTS = {"माझ्या", "तुम्ही", "आहे", "आहेत", "नाही", "मला", "शेतकरी", "कागदपत्रे", "हवी"}
-HINGLISH_HINTS = {"mujhe", "kaise", "milega", "chahiye", "mera", "batao", "karna", "hai", "nahi", "kya", "yojana", "kisan"}
-TENGLISH_HINTS = {"naku", "rythu", "raithu", "cheppandi", "kavali", "ela", "cheyali", "paddhati", "dabbulu", "ekkuva", "artham"}
-TANGLISH_HINTS = {"enakku", "vivasayi", "thittam", "eppadi", "sollunga", "venum", "panam", "mudiyum"}
+MARATHI_HINTS = {"माझ्या", "तुम्ही", "आहे", "आहेत", "नाही", "मला", "शेतकरी", "कागदपत्रे", "हवी", "काय", "कसे"}
+STRONG_HINGLISH_HINTS = {
+    "mujhe", "kaise", "milega", "milta", "chahiye", "batao", "bataiye", "bataye",
+    "nahi", "kya", "sarkari", "jankari", "patrata", "dastavez",
+    "samjhao", "sunao", "namaste", "dhanyawad", "shukriya", "madad", "sahayata",
+    "kijiye", "karna", "khata", "kagaz", "paisa", "paise", "kheti", "vriddha", "vidhwa",
+}
+HINGLISH_HINTS = STRONG_HINGLISH_HINTS | {
+    "kisan", "yojana", "mera", "meri", "mere", "hai", "hain", "hoon", "hum", "aap", "tum",
+    "ko", "ka", "ki", "ke", "se", "mein", "par", "aur", "kab", "kahan", "kaun",
+    "kitna", "kitni", "ghar", "karo", "bolo", "accha", "theek", "bahut", "thoda", "haan",
+}
+TENGLISH_HINTS = {
+    "naku", "naaku", "meeru", "nenu", "rythu", "raithu", "cheppandi", "cheyandi",
+    "cheyali", "kavali", "kaavali", "ela", "enti", "emi", "ekkada", "eppudu", "evaru",
+    "enduku", "paddhati", "dabbulu", "ekkuva", "artham", "namaskaram", "dhanyavadalu",
+    "pathakam", "pathakalu", "sahayam", "prabhutvam", "arhatalu", "vastundi", "undi",
+    "ledu", "ivvandi", "chudandi", "teliyadu", "illu", "bharosa",
+}
+TANGLISH_HINTS = {
+    "enakku", "vivasayi", "thittam", "eppadi", "sollunga", "venum", "panam", "mudiyum",
+    "enna", "enga", "eppo", "yaaru", "nandri", "vanakkam", "udavi", "arasan", "veedu",
+}
+KANGLISH_HINTS = {
+    "nanage", "nanna", "nimma", "hege", "yavaga", "elli", "yaaru", "beku", "heli",
+    "maadi", "raitharu", "yojane", "sahaya", "hana", "mane", "namaskara", "dhanyavadagalu",
+}
+MARATHI_ROMAN_HINTS = {
+    "mala", "mazha", "maza", "tumhi", "aahe", "aahet", "kase", "kasa", "sheti",
+    "shetkari", "kagazpatre", "havi", "have", "namaskar", "madat",
+}
 
 
 def load_languages() -> list[dict]:
@@ -122,7 +149,7 @@ def detect_language(text: str, recognition_hint: Optional[str] = None) -> dict:
             "reason": "unicode_script" + ("_mixed" if is_mixed else ""),
         }
 
-    # Latin script — check for Hinglish / Tenglish / Tanglish
+    # Latin script — check for Tenglish / Tanglish / Kanglish / Romanized Marathi / Hinglish
     tokens = set(re.findall(r"[a-zA-Z]+", cleaned.lower()))
     if len(tokens & TENGLISH_HINTS) >= 1:
         entry = get_language_entry("te")
@@ -146,7 +173,29 @@ def detect_language(text: str, recognition_hint: Optional[str] = None) -> dict:
             "confidence": 0.78,
             "reason": "romanized_tanglish",
         }
-    if len(tokens & HINGLISH_HINTS) >= 2:
+    if len(tokens & KANGLISH_HINTS) >= 1:
+        entry = get_language_entry("kn")
+        return {
+            "detected_code": "kn",
+            "detected_name": entry["english_name"],
+            "native_name": entry["native_name"],
+            "script": "Latin (Romanized Kannada)",
+            "is_mixed": True,
+            "confidence": 0.78,
+            "reason": "romanized_kanglish",
+        }
+    if len(tokens & MARATHI_ROMAN_HINTS) >= 2:
+        entry = get_language_entry("mr")
+        return {
+            "detected_code": "mr",
+            "detected_name": entry["english_name"],
+            "native_name": entry["native_name"],
+            "script": "Latin (Romanized Marathi)",
+            "is_mixed": True,
+            "confidence": 0.78,
+            "reason": "romanized_marathi",
+        }
+    if len(tokens & STRONG_HINGLISH_HINTS) >= 1 or len(tokens & HINGLISH_HINTS) >= 2:
         entry = get_language_entry("hi")
         return {
             "detected_code": "hi",
